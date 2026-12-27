@@ -1,0 +1,4 @@
+rule,stale_assets,missed_retirements,stale_pct,missed_pct
+arrival,32211,6508,32.211,32.54
+observed,5000,1061,5.0,5.305
+revision,0,0,0.0,0.0

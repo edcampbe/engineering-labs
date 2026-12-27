@@ -1,0 +1,16 @@
+rule,stale_assets,missed_retirements,scenario,delay_pct,retry_pct,clock_reset
+arrival,0,0,Clean,0,0,False
+observed,0,0,Clean,0,0,False
+revision,0,0,Clean,0,0,False
+arrival,13483,2726,Retries only,0,10,False
+observed,0,0,Retries only,0,10,False
+revision,0,0,Retries only,0,10,False
+arrival,23875,4791,Delays only,15,0,False
+observed,0,0,Delays only,15,0,False
+revision,0,0,Delays only,15,0,False
+arrival,0,0,Clock only,0,0,True
+observed,5000,1061,Clock only,0,0,True
+revision,0,0,Clock only,0,0,True
+arrival,32211,6508,All faults,15,10,True
+observed,5000,1061,All faults,15,10,True
+revision,0,0,All faults,15,10,True

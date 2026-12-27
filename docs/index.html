@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When old reports arrive last · Engineering Labs</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><a href="https://github.com/edcampbe/engineering-labs">Engineering Labs</a><a href="https://github.com/edcampbe">Edward Campbell ↗</a></nav>
+<div class="hero">
+<small>01 &nbsp; / &nbsp; Infrastructure event analysis</small>
+<h1>When old reports<br>arrive last</h1>
+<p>A server retires. Then an older report says it’s running. Which record should your inventory keep?</p>
+<a href="https://github.com/edcampbe/engineering-labs/blob/main/notebooks/01-infrastructure-events.ipynb">Open the Jupyter notebook ↗</a>
+</div></header>
+<main>
+<small>Experiment &nbsp; / &nbsp; 1,000,000 synthetic snapshots</small>
+<h2>Which update rule holds up?</h2>
+<p>100,000 servers each send ten reports. On the last report, 20,000 retire. Switch between delivery conditions to see what each rule gets wrong after every report arrives.</p>
+<section>
+<div id="choices" role="group" aria-label="Delivery conditions"></div>
+<p id="note"></p>
+<label for="metric">Count </label><select id="metric"><option value="stale_assets">Stale records</option><option value="missed_retirements">Missed retirements</option></select>
+<div id="chart" aria-live="polite"></div>
+<noscript>Enable JavaScript to compare scenarios or open the notebook for all results.</noscript>
+</section>
+<p>A stale record has an older revision, even if the server’s status stayed the same. A missed retirement means a retired server still appears active.</p>
+<h2>What this means for Atlas</h2>
+<p>With all three faults enabled, the last delivery left <strong>6,508 retired servers</strong> marked as running. Using the reported time reduced that to 1,061. A clock reset can make the newest report look older than its predecessor.</p>
+<p>For <a href="https://edcampbe.github.io/atlas/">Atlas</a>, I’d use the highest source revision for the current record, keep late reports in history and ignore identical retries.</p>
+<p>This works here because each server has one authoritative writer, revisions always increase and every full snapshot arrives. A reset counter or a missing final report breaks those assumptions.</p>
+<details><summary>How the experiment works</summary><p>Reports are one minute apart. Each original has a 15% chance of arriving 61–240 seconds late. We retry 10% of originals after 61–180 seconds and shift the final clock reading back 90 seconds for 5% of servers. Every scenario uses the same random draws with seed 20261227.</p><p>DuckDB and pandas independently select the same revision and status for every server under all three rules in the combined scenario. These synthetic rates illustrate failure modes. Production rates will depend on the system.</p></details>
+<footer><a href="https://github.com/edcampbe/engineering-labs/tree/main/results">View CSV results ↗</a><a href="https://github.com/edcampbe/engineering-labs#reproduce">Run locally ↗</a></footer>
+</main>
+<script src="data.js"></script>
+<script src="report.js"></script>
+</html>
